@@ -1,0 +1,2317 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ER GROUPS — Building the Future</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700;900&family=Inter:wght@300;400;500&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #0a1628;
+            --navy-mid: #0f2040;
+            --gold: #c5a47e;
+            --gold-light: #d4b896;
+            --white: #ffffff;
+            --off-white: #f8f6f2;
+            --gray: #888888;
+            --dark-gray: #333333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--navy);
+            font-family: 'Inter', sans-serif;
+            color: var(--white);
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        /* ===== CUSTOM CURSOR ===== */
+        .cursor-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--gold);
+            border-radius: 50%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 99999;
+            transform: translate(-50%, -50%);
+            transition: transform 0.1s;
+        }
+
+        .cursor-ring {
+            width: 40px;
+            height: 40px;
+            border: 1.5px solid rgba(197, 164, 126, 0.6);
+            border-radius: 50%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 99998;
+            transform: translate(-50%, -50%);
+            transition: all 0.12s ease;
+        }
+
+        .cursor-ring.hovered {
+            transform: translate(-50%, -50%) scale(2);
+            border-color: var(--gold);
+            background: rgba(197, 164, 126, 0.1);
+        }
+
+        /* ===== SCROLL PROGRESS ===== */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 2px;
+            background: var(--gold);
+            z-index: 9999;
+            width: 0%;
+            transition: width 0.1s;
+        }
+
+        /* ===== PRELOADER ===== */
+        #preloader {
+            position: fixed;
+            inset: 0;
+            background: var(--navy);
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .preloader-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(40px, 8vw, 100px);
+            font-weight: 900;
+            color: var(--white);
+            letter-spacing: -2px;
+            overflow: hidden;
+        }
+
+        .preloader-logo span {
+            color: var(--gold);
+        }
+
+        .preloader-counter {
+            font-size: 12px;
+            letter-spacing: 6px;
+            color: var(--gray);
+            margin-top: 20px;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .preloader-line {
+            width: 200px;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.1);
+            margin-top: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .preloader-line-fill {
+            height: 100%;
+            background: var(--gold);
+            width: 0%;
+            transition: width 0.05s linear;
+        }
+
+        /* ===== NAVBAR ===== */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 24px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.4s ease;
+        }
+
+        nav.scrolled {
+            padding: 16px 60px;
+            background: rgba(10, 22, 40, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(197, 164, 126, 0.15);
+        }
+
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--white);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-logo span {
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--white);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            border: 1px solid rgba(197, 164, 126, 0.5);
+            padding: 10px 24px;
+            color: var(--gold) !important;
+            border-radius: 2px;
+            font-size: 11px !important;
+        }
+
+        .nav-cta:hover {
+            background: var(--gold) !important;
+            color: var(--navy) !important;
+        }
+
+        .nav-cta::after {
+            display: none !important;
+        }
+
+        /* ===== HERO ===== */
+        #hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: url('https://images.unsplash.com/photo-1486325212027-8081e485255e?w=2560&q=95') center/cover no-repeat;
+            transform: scale(1.1);
+            will-change: transform;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg,
+                    rgba(10, 22, 40, 0.92) 0%,
+                    rgba(10, 22, 40, 0.6) 50%,
+                    rgba(10, 22, 40, 0.3) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 0 60px 80px;
+            max-width: 900px;
+        }
+
+        .hero-eyebrow {
+            font-size: 11px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--gold);
+            font-family: 'Space Grotesk', sans-serif;
+            margin-bottom: 24px;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(52px, 7vw, 96px);
+            font-weight: 900;
+            line-height: 1.0;
+            letter-spacing: -2px;
+            margin-bottom: 28px;
+            overflow: hidden;
+        }
+
+        .hero-title .line {
+            display: block;
+            overflow: hidden;
+        }
+
+        .hero-title .line span {
+            display: block;
+            transform: translateY(110%);
+        }
+
+        .hero-subtitle {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.6);
+            font-weight: 300;
+            line-height: 1.7;
+            max-width: 500px;
+            margin-bottom: 44px;
+            opacity: 0;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            opacity: 0;
+        }
+
+        .btn-primary {
+            background: var(--gold);
+            color: var(--navy);
+            padding: 16px 40px;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            display: inline-block;
+            transition: all 0.3s;
+            border: none;
+            cursor: none;
+        }
+
+        .btn-primary:hover {
+            background: var(--gold-light);
+            transform: translateY(-2px);
+        }
+
+        .btn-ghost {
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: var(--white);
+            padding: 16px 40px;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 500;
+            display: inline-block;
+            transition: all 0.3s;
+            cursor: none;
+        }
+
+        .btn-ghost:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        .hero-scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            right: 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            z-index: 2;
+            opacity: 0;
+        }
+
+        .scroll-label {
+            font-size: 9px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--gray);
+            writing-mode: vertical-rl;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 60px;
+            background: linear-gradient(to bottom, var(--gold), transparent);
+            animation: scrollPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes scrollPulse {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scaleY(1);
+                transform-origin: top;
+            }
+
+            50% {
+                opacity: 0.3;
+                transform: scaleY(0.5);
+                transform-origin: top;
+            }
+        }
+
+        /* ===== STATS ===== */
+        #stats {
+            background: var(--off-white);
+            padding: 100px 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #stats::before {
+            content: 'ER';
+            position: absolute;
+            font-family: 'Playfair Display', serif;
+            font-size: 300px;
+            font-weight: 900;
+            color: rgba(10, 22, 40, 0.04);
+            top: -50px;
+            right: -30px;
+            pointer-events: none;
+        }
+
+        .stats-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stats-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 70px;
+            border-bottom: 1px solid rgba(10, 22, 40, 0.1);
+            padding-bottom: 40px;
+        }
+
+        .stats-heading {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(36px, 5vw, 60px);
+            font-weight: 700;
+            color: var(--navy);
+            line-height: 1.1;
+            letter-spacing: -1px;
+        }
+
+        .stats-heading em {
+            font-style: italic;
+            color: #8B1A1A;
+        }
+
+        .stats-desc {
+            max-width: 380px;
+            font-size: 15px;
+            color: #666;
+            line-height: 1.7;
+            font-weight: 300;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0;
+        }
+
+        .stat-item {
+            padding: 40px 30px;
+            border-right: 1px solid rgba(10, 22, 40, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-item:last-child {
+            border-right: none;
+        }
+
+        .stat-item::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: #8B1A1A;
+            transition: width 0.6s ease;
+        }
+
+        .stat-item:hover::before {
+            width: 100%;
+        }
+
+        .stat-num {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(48px, 5vw, 72px);
+            font-weight: 900;
+            color: var(--navy);
+            line-height: 1;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .stat-unit {
+            color: #8B1A1A;
+        }
+
+        .stat-lbl {
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gray);
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .stat-txt {
+            font-size: 13px;
+            color: #888;
+            line-height: 1.5;
+            display: block;
+        }
+
+        /* ===== CHAIRMAN ===== */
+        #chairman {
+            background: var(--navy);
+            padding: 120px 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chairman-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 100px;
+            align-items: center;
+        }
+
+        .chairman-img-wrap {
+            position: relative;
+        }
+
+        .chairman-img-frame {
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            right: 20px;
+            bottom: 20px;
+            border: 1px solid rgba(197, 164, 126, 0.3);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .chairman-img {
+            width: 100%;
+            height: 560px;
+            object-fit: cover;
+            position: relative;
+            z-index: 1;
+            filter: grayscale(20%);
+            transform: scale(1.02);
+            transition: transform 0.6s;
+        }
+
+        .chairman-img-wrap:hover .chairman-img {
+            transform: scale(1.0);
+        }
+
+        .chairman-img-caption {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            background: #8B1A1A;
+            padding: 20px 28px;
+            z-index: 2;
+        }
+
+        .chairman-img-caption p {
+            font-family: 'Playfair Display', serif;
+            font-size: 13px;
+            color: white;
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        .chairman-img-caption span {
+            font-size: 10px;
+            color: rgba(255, 255, 255, 0.7);
+            font-family: 'Space Grotesk', sans-serif;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .chairman-text .section-tag {
+            font-size: 10px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--gold);
+            font-family: 'Space Grotesk', sans-serif;
+            margin-bottom: 24px;
+            display: block;
+        }
+
+        .chairman-text h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(32px, 4vw, 52px);
+            font-weight: 700;
+            line-height: 1.15;
+            letter-spacing: -1px;
+            margin-bottom: 32px;
+        }
+
+        .chairman-quote {
+            font-size: 18px;
+            font-style: italic;
+            color: var(--gold);
+            font-family: 'Playfair Display', serif;
+            line-height: 1.6;
+            border-left: 3px solid var(--gold);
+            padding-left: 24px;
+            margin-bottom: 32px;
+        }
+
+        .chairman-body {
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.6);
+            line-height: 1.9;
+            margin-bottom: 16px;
+            font-weight: 300;
+        }
+
+        .chairman-sig {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .chairman-sig strong {
+            display: block;
+            font-family: 'Playfair Display', serif;
+            font-size: 16px;
+            color: var(--white);
+            margin-bottom: 4px;
+        }
+
+        .chairman-sig span {
+            font-size: 11px;
+            color: var(--gray);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        /* ===== DIVISIONS ===== */
+        #divisions {
+            background: var(--off-white);
+            padding: 120px 0;
+        }
+
+        .divisions-header {
+            max-width: 1200px;
+            margin: 0 auto 70px;
+            padding: 0 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .divisions-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(36px, 5vw, 60px);
+            font-weight: 700;
+            color: var(--navy);
+            letter-spacing: -1px;
+            line-height: 1.1;
+        }
+
+        .divisions-header p {
+            max-width: 360px;
+            font-size: 15px;
+            color: #777;
+            line-height: 1.7;
+            font-weight: 300;
+        }
+
+        .divisions-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 60px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2px;
+        }
+
+        .division-card {
+            position: relative;
+            overflow: hidden;
+            height: 420px;
+            cursor: none;
+        }
+
+        .division-card:first-child {
+            grid-column: span 2;
+            height: 500px;
+        }
+
+        .division-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            filter: brightness(0.5);
+        }
+
+        .division-card:hover img {
+            transform: scale(1.08);
+            filter: brightness(0.4);
+        }
+
+        .division-card-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(10, 22, 40, 0.95) 0%, transparent 60%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 40px;
+        }
+
+        .division-num {
+            font-size: 11px;
+            letter-spacing: 4px;
+            color: var(--gold);
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .division-name {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(20px, 2.5vw, 32px);
+            font-weight: 700;
+            color: var(--white);
+            line-height: 1.2;
+            margin-bottom: 12px;
+        }
+
+        .division-desc {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.6);
+            line-height: 1.6;
+            max-width: 400px;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.4s ease;
+            font-weight: 300;
+        }
+
+        .division-card:hover .division-desc {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .division-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--gold);
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            font-family: 'Space Grotesk', sans-serif;
+            margin-top: 20px;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.4s ease 0.1s;
+        }
+
+        .division-card:hover .division-link {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .division-link::after {
+            content: '→';
+            transition: transform 0.3s;
+        }
+
+        .division-link:hover::after {
+            transform: translateX(4px);
+        }
+
+        /* ===== NEWS ===== */
+        #news {
+            background: var(--navy);
+            padding: 120px 60px;
+        }
+
+        .news-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .news-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 70px;
+        }
+
+        .news-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(36px, 5vw, 60px);
+            font-weight: 700;
+            letter-spacing: -1px;
+            line-height: 1.1;
+        }
+
+        .news-header a {
+            color: var(--gold);
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            text-decoration: none;
+            font-family: 'Space Grotesk', sans-serif;
+            border-bottom: 1px solid rgba(197, 164, 126, 0.4);
+            padding-bottom: 4px;
+            transition: border-color 0.3s;
+        }
+
+        .news-header a:hover {
+            border-color: var(--gold);
+        }
+
+        .news-list {
+            display: grid;
+            gap: 0;
+        }
+
+        .news-item {
+            display: grid;
+            grid-template-columns: 120px 1fr auto;
+            align-items: center;
+            gap: 40px;
+            padding: 32px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            cursor: none;
+            transition: background 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .news-item::before {
+            content: '';
+            position: absolute;
+            left: -100%;
+            top: 0;
+            bottom: 0;
+            width: 100%;
+            background: rgba(197, 164, 126, 0.04);
+            transition: left 0.4s ease;
+        }
+
+        .news-item:hover::before {
+            left: 0;
+        }
+
+        .news-date {
+            font-size: 11px;
+            color: var(--gray);
+            font-family: 'Space Grotesk', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .news-date strong {
+            display: block;
+            font-size: 32px;
+            font-family: 'Playfair Display', serif;
+            color: rgba(255, 255, 255, 0.2);
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+
+        .news-cat {
+            display: inline-block;
+            font-size: 9px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+            font-family: 'Space Grotesk', sans-serif;
+            margin-bottom: 10px;
+        }
+
+        .news-title {
+            font-size: 17px;
+            font-weight: 500;
+            color: var(--white);
+            line-height: 1.4;
+            font-family: 'Playfair Display', serif;
+            transition: color 0.3s;
+        }
+
+        .news-item:hover .news-title {
+            color: var(--gold-light);
+        }
+
+        .news-arrow {
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.2);
+            transition: all 0.3s;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .news-item:hover .news-arrow {
+            color: var(--gold);
+            transform: translateX(4px);
+        }
+
+        /* ===== MARQUEE / CLIENTS ===== */
+        #partners {
+            background: var(--off-white);
+            padding: 60px 0;
+            overflow: hidden;
+            border-top: 1px solid rgba(10, 22, 40, 0.08);
+            border-bottom: 1px solid rgba(10, 22, 40, 0.08);
+        }
+
+        .marquee-label {
+            text-align: center;
+            font-size: 10px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--gray);
+            font-family: 'Space Grotesk', sans-serif;
+            margin-bottom: 40px;
+        }
+
+        .marquee-track {
+            display: flex;
+            gap: 60px;
+            animation: marqueeSlide 30s linear infinite;
+            width: max-content;
+        }
+
+        .marquee-track img {
+            height: 40px;
+            width: 100px;
+            object-fit: cover;
+            opacity: 0.3;
+            filter: grayscale(100%);
+            transition: all 0.3s;
+        }
+
+        .marquee-track img:hover {
+            opacity: 0.7;
+            filter: grayscale(0%);
+        }
+
+        @keyframes marqueeSlide {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* ===== LEADERSHIP ===== */
+        #leadership {
+            background: var(--navy);
+            padding: 120px 60px;
+        }
+
+        .leadership-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .leadership-header {
+            margin-bottom: 70px;
+        }
+
+        .leadership-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(36px, 5vw, 60px);
+            font-weight: 700;
+            letter-spacing: -1px;
+            line-height: 1.1;
+        }
+
+        .leadership-header h2 em {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        .leadership-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2px;
+        }
+
+        .leader-card {
+            position: relative;
+            overflow: hidden;
+            cursor: none;
+        }
+
+        .leader-card img {
+            width: 100%;
+            height: 380px;
+            object-fit: cover;
+            display: block;
+            filter: grayscale(60%);
+            transition: all 0.6s;
+        }
+
+        .leader-card:hover img {
+            filter: grayscale(0%);
+            transform: scale(1.04);
+        }
+
+        .leader-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 30px 24px;
+            background: linear-gradient(to top, rgba(10, 22, 40, 0.98) 0%, transparent 100%);
+        }
+
+        .leader-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--white);
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .leader-role {
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--gold);
+            font-family: 'Space Grotesk', sans-serif;
+            display: block;
+        }
+
+        /* ===== QUOTE ===== */
+        #quote {
+            background: var(--off-white);
+            padding: 140px 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #quote::before {
+            content: '"';
+            font-family: 'Playfair Display', serif;
+            font-size: 400px;
+            color: rgba(10, 22, 40, 0.04);
+            position: absolute;
+            top: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            line-height: 1;
+            pointer-events: none;
+        }
+
+        .quote-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .quote-text {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(24px, 3.5vw, 44px);
+            font-weight: 400;
+            color: var(--navy);
+            line-height: 1.4;
+            font-style: italic;
+            letter-spacing: -0.5px;
+        }
+
+        .quote-text .word {
+            display: inline-block;
+            color: rgba(10, 22, 40, 0.15);
+            transition: color 0.1s;
+        }
+
+        .quote-text .word.lit {
+            color: var(--navy);
+        }
+
+        .quote-attr {
+            margin-top: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .quote-attr-line {
+            width: 40px;
+            height: 1px;
+            background: #8B1A1A;
+        }
+
+        .quote-attr span {
+            font-size: 12px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #8B1A1A;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+        }
+
+        /* ===== AWARDS & CERTS ===== */
+        #awards {
+            background: var(--navy);
+            padding: 100px 60px;
+            border-top: 1px solid rgba(197, 164, 126, 0.1);
+        }
+
+        .awards-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .awards-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: start;
+        }
+
+        .awards-section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 40px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid rgba(197, 164, 126, 0.2);
+        }
+
+        .awards-section h3 span {
+            color: var(--gold);
+        }
+
+        .award-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s;
+        }
+
+        .award-item:hover {
+            padding-left: 10px;
+            border-bottom-color: rgba(197, 164, 126, 0.2);
+        }
+
+        .award-year {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.1);
+            min-width: 80px;
+            transition: color 0.3s;
+        }
+
+        .award-item:hover .award-year {
+            color: var(--gold);
+        }
+
+        .award-name {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.5;
+        }
+
+        .award-source {
+            font-size: 11px;
+            color: var(--gray);
+            margin-top: 3px;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .cert-badges {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .cert-badge {
+            border: 1px solid rgba(197, 164, 126, 0.2);
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .cert-badge:hover {
+            border-color: var(--gold);
+            background: rgba(197, 164, 126, 0.05);
+        }
+
+        .cert-badge img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            opacity: 0.6;
+            margin-bottom: 10px;
+            filter: grayscale(50%);
+        }
+
+        .cert-badge p {
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--gray);
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        /* ===== CONTACT / CTA ===== */
+        #contact {
+            background: var(--off-white);
+            padding: 140px 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 100px;
+            align-items: center;
+        }
+
+        .contact-left h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(40px, 5vw, 72px);
+            font-weight: 900;
+            color: var(--navy);
+            letter-spacing: -2px;
+            line-height: 1.0;
+            margin-bottom: 40px;
+        }
+
+        .contact-left h2 em {
+            font-style: italic;
+            color: #8B1A1A;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .contact-detail {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            padding: 24px 0;
+            border-bottom: 1px solid rgba(10, 22, 40, 0.08);
+        }
+
+        .contact-detail-icon {
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(10, 22, 40, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+            color: #8B1A1A;
+        }
+
+        .contact-detail-text strong {
+            display: block;
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gray);
+            font-family: 'Space Grotesk', sans-serif;
+            margin-bottom: 6px;
+        }
+
+        .contact-detail-text span {
+            font-size: 15px;
+            color: var(--navy);
+            line-height: 1.5;
+        }
+
+        .contact-right {
+            background: var(--navy);
+            padding: 60px;
+        }
+
+        .contact-right h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 40px;
+            color: var(--white);
+        }
+
+        .form-field {
+            margin-bottom: 24px;
+        }
+
+        .form-field label {
+            display: block;
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gray);
+            font-family: 'Space Grotesk', sans-serif;
+            margin-bottom: 10px;
+        }
+
+        .form-field input,
+        .form-field textarea {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 14px 16px;
+            font-size: 14px;
+            color: var(--white);
+            font-family: 'Inter', sans-serif;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .form-field input:focus,
+        .form-field textarea:focus {
+            border-color: var(--gold);
+        }
+
+        .form-field textarea {
+            height: 120px;
+            resize: none;
+        }
+
+        .form-submit {
+            background: var(--gold);
+            color: var(--navy);
+            border: none;
+            padding: 16px 40px;
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            cursor: none;
+            width: 100%;
+            transition: background 0.3s;
+        }
+
+        .form-submit:hover {
+            background: var(--gold-light);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--navy);
+            border-top: 1px solid rgba(197, 164, 126, 0.15);
+            padding: 80px 60px 40px;
+        }
+
+        .footer-top {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 60px;
+            padding-bottom: 60px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .footer-brand-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            font-weight: 900;
+            color: var(--white);
+            letter-spacing: -1px;
+            margin-bottom: 16px;
+        }
+
+        .footer-brand-name span {
+            color: var(--gold);
+        }
+
+        .footer-brand-desc {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.4);
+            line-height: 1.8;
+            font-weight: 300;
+            margin-bottom: 32px;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 12px;
+        }
+
+        .footer-social {
+            width: 36px;
+            height: 36px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            font-family: 'Space Grotesk', sans-serif;
+            transition: all 0.3s;
+        }
+
+        .footer-social:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+            background: rgba(197, 164, 126, 0.08);
+        }
+
+        .footer-col-title {
+            font-size: 10px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.4);
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-links a {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.5);
+            text-decoration: none;
+            font-weight: 300;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-links a::before {
+            content: '→';
+            font-size: 11px;
+            color: var(--gold);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+        }
+
+        .footer-links a:hover::before {
+            opacity: 1;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 40px auto 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-copy {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.25);
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .footer-extra {
+            display: flex;
+            gap: 24px;
+        }
+
+        .footer-extra a {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.25);
+            text-decoration: none;
+            font-family: 'Space Grotesk', sans-serif;
+            transition: color 0.3s;
+        }
+
+        .footer-extra a:hover {
+            color: var(--gold);
+        }
+
+        .footer-visitor {
+            font-size: 10px;
+            color: rgba(255, 255, 255, 0.15);
+            text-align: center;
+            padding-top: 20px;
+            font-family: 'Space Grotesk', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        /* ===== REVEAL ANIMATIONS ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-60px);
+            transition: all 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .reveal-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(60px);
+            transition: all 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .reveal-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .reveal-scale {
+            opacity: 0;
+            transform: scale(0.9);
+            transition: all 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .reveal-scale.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        [data-delay="100"] {
+            transition-delay: 0.1s;
+        }
+
+        [data-delay="200"] {
+            transition-delay: 0.2s;
+        }
+
+        [data-delay="300"] {
+            transition-delay: 0.3s;
+        }
+
+        [data-delay="400"] {
+            transition-delay: 0.4s;
+        }
+
+        [data-delay="500"] {
+            transition-delay: 0.5s;
+        }
+
+        [data-delay="600"] {
+            transition-delay: 0.6s;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- CURSOR -->
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
+
+    <!-- SCROLL PROGRESS -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- PRELOADER -->
+    <div id="preloader">
+        <div class="preloader-logo">ER<span>.</span></div>
+        <div class="preloader-line">
+            <div class="preloader-line-fill" id="preloaderFill"></div>
+        </div>
+        <div class="preloader-counter" id="preloaderCounter">0</div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav id="navbar">
+        <a href="#" class="nav-logo">ER<span>.</span>GROUPS</a>
+        <ul class="nav-links">
+            <li><a href="#chairman">About</a></li>
+            <li><a href="#divisions">Divisions</a></li>
+            <li><a href="#news">News</a></li>
+            <li><a href="#leadership">Leadership</a></li>
+            <li><a href="#contact" class="nav-cta">Get in Touch</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section id="hero">
+        <div class="hero-bg" id="heroBg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <p class="hero-eyebrow" id="heroEyebrow">Established 1970 — Middle East & Beyond</p>
+            <h1 class="hero-title">
+                <span class="line"><span>Building</span></span>
+                <span class="line"><span>the</span></span>
+                <span class="line"><span style="color: var(--gold);">Future.</span></span>
+            </h1>
+            <p class="hero-subtitle" id="heroSub">For over five decades, ER Groups has been at the forefront of
+                construction, healthcare, education, and infrastructure development across 9 countries.</p>
+            <div class="hero-actions" id="heroActions">
+                <a href="#divisions" class="btn-primary">Explore Our Work</a>
+                <a href="#chairman" class="btn-ghost">Our Story</a>
+            </div>
+        </div>
+        <div class="hero-scroll-indicator" id="heroScroll">
+            <span class="scroll-label">Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- STATS -->
+    <section id="stats">
+        <div class="stats-inner">
+            <div class="stats-top reveal">
+                <h2 class="stats-heading">Inspiring People<br>to <em>Excel</em></h2>
+                <p class="stats-desc">Established in 1970s, ER Groups today has 20 companies and four affiliated
+                    organizations — a legacy built on excellence and trust.</p>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-item reveal" data-delay="100">
+                    <span class="stat-num"><span class="counter" data-target="40">0</span><span
+                            class="stat-unit">+</span></span>
+                    <span class="stat-lbl">Years</span>
+                    <span class="stat-txt">Active presence in the Middle East region</span>
+                </div>
+                <div class="stat-item reveal" data-delay="200">
+                    <span class="stat-num"><span class="counter" data-target="150">0</span><span
+                            class="stat-unit">K+</span></span>
+                    <span class="stat-lbl">Professionals</span>
+                    <span class="stat-txt">Strength of the ER Groups family, and growing</span>
+                </div>
+                <div class="stat-item reveal" data-delay="300">
+                    <span class="stat-num"><span class="counter" data-target="9">0</span></span>
+                    <span class="stat-lbl">Countries</span>
+                    <span class="stat-txt">Operational footprint extends across 20 cities</span>
+                </div>
+                <div class="stat-item reveal" data-delay="400">
+                    <span class="stat-num">$<span class="counter" data-target="25">0</span><span
+                            class="stat-unit">B+</span></span>
+                    <span class="stat-lbl">Projects</span>
+                    <span class="stat-txt">Total value of projects executed since inception</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CHAIRMAN -->
+    <section id="chairman">
+        <div class="chairman-inner">
+            <div class="chairman-img-wrap reveal-left">
+                <div class="chairman-img-frame"></div>
+                <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=800&q=95"
+                    alt="Chairman H.E. Mr. Ravi K. Pillai" class="chairman-img">
+                <div class="chairman-img-caption">
+                    <p>H.E. Mr. Ravi K. Pillai</p>
+                    <span>Founder & Chairman</span>
+                </div>
+            </div>
+            <div class="chairman-text reveal-right">
+                <span class="section-tag">Chairman's Message</span>
+                <h2>A Legacy Built on <br>Excellence & Vision</h2>
+                <p class="chairman-quote">"Excellence is not a destination but a continuous journey that defines who we
+                    are."</p>
+                <p class="chairman-body">On behalf of the Board of Directors, I welcome you to the ER Groups official
+                    website. For over four decades, we have been at the forefront of delivering world-class
+                    infrastructure, healthcare facilities, and educational institutions across the Middle East.</p>
+                <p class="chairman-body">With more than 1,50,000 professionals working across 9 countries, we take pride
+                    in our diverse workforce that drives our success every single day.</p>
+                <div class="chairman-sig">
+                    <strong>H.E. Mr. Ravi K. Pillai</strong>
+                    <span>Founder & Chairman, ER Groups</span>
+                </div>
+                <div style="margin-top:32px;">
+                    <a href="#" class="btn-primary">Read Full Message</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DIVISIONS -->
+    <section id="divisions">
+        <div class="divisions-header">
+            <h2 class="reveal">Our Business<br><em style="font-style:italic; color:#8B1A1A;">Divisions</em></h2>
+            <p class="reveal" data-delay="200">Six powerful business verticals operating across the Middle East, Africa,
+                and South Asia — each a leader in its domain.</p>
+        </div>
+        <div class="divisions-grid">
+            <div class="division-card reveal">
+                <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1600&q=95" alt="Construction">
+                <div class="division-card-overlay">
+                    <span class="division-num">01 — Construction</span>
+                    <h3 class="division-name">Construction &<br>Infrastructure</h3>
+                    <p class="division-desc">From iconic bridges to metro systems — our construction arm operates across
+                        UAE, Saudi Arabia, Qatar, and Oman with 45,000+ professionals.</p>
+                    <a href="#" class="division-link">Explore Division</a>
+                </div>
+            </div>
+            <div class="division-card reveal" data-delay="100">
+                <img src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?w=800&q=95" alt="Healthcare">
+                <div class="division-card-overlay">
+                    <span class="division-num">02 — Healthcare</span>
+                    <h3 class="division-name">Healthcare &<br>Wellness</h3>
+                    <p class="division-desc">14 hospitals and 32 clinics providing world-class medical services across
+                        the GCC region.</p>
+                    <a href="#" class="division-link">Explore Division</a>
+                </div>
+            </div>
+            <div class="division-card reveal" data-delay="200">
+                <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=800&q=95" alt="Education">
+                <div class="division-card-overlay">
+                    <span class="division-num">03 — Education</span>
+                    <h3 class="division-name">Education &<br>Training</h3>
+                    <p class="division-desc">7 schools and 3 vocational centers educating 28,000+ students annually
+                        across multiple curricula.</p>
+                    <a href="#" class="division-link">Explore Division</a>
+                </div>
+            </div>
+            <div class="division-card reveal" data-delay="100">
+                <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=800&q=95" alt="Real Estate">
+                <div class="division-card-overlay">
+                    <span class="division-num">04 — Real Estate</span>
+                    <h3 class="division-name">Real Estate &<br>Property</h3>
+                    <p class="division-desc">$8B+ portfolio — residential towers, commercial complexes, malls, and
+                        luxury villas redefining skylines.</p>
+                    <a href="#" class="division-link">Explore Division</a>
+                </div>
+            </div>
+            <div class="division-card reveal" data-delay="200">
+                <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=800&q=95" alt="Oil Gas">
+                <div class="division-card-overlay">
+                    <span class="division-num">05 — Energy</span>
+                    <h3 class="division-name">Oil & Gas<br>Services</h3>
+                    <p class="division-desc">EPC services to ADNOC, Saudi Aramco, and Qatar Petroleum — pipeline,
+                        refinery, and offshore support.</p>
+                    <a href="#" class="division-link">Explore Division</a>
+                </div>
+            </div>
+            <div class="division-card reveal" data-delay="300">
+                <img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=800&q=95" alt="CSR">
+                <div class="division-card-overlay">
+                    <span class="division-num">06 — CSR</span>
+                    <h3 class="division-name">Community &<br>CSR Activities</h3>
+                    <p class="division-desc">$14.2M CSR spend in 2018 — touching 1,20,000+ lives through scholarships,
+                        relief, and rural development.</p>
+                    <a href="#" class="division-link">Explore Division</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEWS -->
+    <section id="news">
+        <div class="news-inner">
+            <div class="news-header">
+                <h2 class="reveal">Latest <em style="font-style:italic; color:var(--gold);">News</em><br>& Updates</h2>
+                <a href="#" class="reveal" data-delay="200">View All News</a>
+            </div>
+            <div class="news-list">
+                <div class="news-item reveal">
+                    <div class="news-date"><strong>12</strong>Mar 2019</div>
+                    <div>
+                        <span class="news-cat">Construction</span>
+                        <p class="news-title">ER Groups awarded $2.1 Billion highway contract in Oman</p>
+                    </div>
+                    <span class="news-arrow">→</span>
+                </div>
+                <div class="news-item reveal" data-delay="100">
+                    <div class="news-date"><strong>28</strong>Feb 2019</div>
+                    <div>
+                        <span class="news-cat">Corporate</span>
+                        <p class="news-title">Annual Report 2018 released — Revenue up 18% year on year</p>
+                    </div>
+                    <span class="news-arrow">→</span>
+                </div>
+                <div class="news-item reveal" data-delay="200">
+                    <div class="news-date"><strong>14</strong>Feb 2019</div>
+                    <div>
+                        <span class="news-cat">Healthcare</span>
+                        <p class="news-title">ER Medical City receives JCI Accreditation for 4th consecutive year</p>
+                    </div>
+                    <span class="news-arrow">→</span>
+                </div>
+                <div class="news-item reveal" data-delay="300">
+                    <div class="news-date"><strong>02</strong>Feb 2019</div>
+                    <div>
+                        <span class="news-cat">Awards</span>
+                        <p class="news-title">Chairman H.E. Ravi Pillai receives Forbes Middle East Lifetime Achievement
+                            Award</p>
+                    </div>
+                    <span class="news-arrow">→</span>
+                </div>
+                <div class="news-item reveal" data-delay="400">
+                    <div class="news-date"><strong>18</strong>Jan 2019</div>
+                    <div>
+                        <span class="news-cat">Education</span>
+                        <p class="news-title">New vocational training center inaugurated in Abu Dhabi</p>
+                    </div>
+                    <span class="news-arrow">→</span>
+                </div>
+                <div class="news-item reveal" data-delay="500">
+                    <div class="news-date"><strong>05</strong>Jan 2019</div>
+                    <div>
+                        <span class="news-cat">Real Estate</span>
+                        <p class="news-title">ER Towers Dubai Marina — Construction reaches 40th floor milestone</p>
+                    </div>
+                    <span class="news-arrow">→</span>
+                </div>
+                <div class="news-item reveal" data-delay="600">
+                    <div class="news-date"><strong>22</strong>Dec 2018</div>
+                    <div>
+                        <span class="news-cat">CSR</span>
+                        <p class="news-title">Annual Charity Gala raises $3.2M for education in India</p>
+                    </div>
+                    <span class="news-arrow">→</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PARTNERS -->
+    <section id="partners">
+        <p class="marquee-label">Our Esteemed Clients & Partners</p>
+        <div style="overflow:hidden;">
+            <div class="marquee-track" id="marqueeTrack">
+                <img src="https://picsum.photos/seed/l1/100/40" alt="Partner 1">
+                <img src="https://picsum.photos/seed/l2/100/40" alt="Partner 2">
+                <img src="https://picsum.photos/seed/l3/100/40" alt="Partner 3">
+                <img src="https://picsum.photos/seed/l4/100/40" alt="Partner 4">
+                <img src="https://picsum.photos/seed/l5/100/40" alt="Partner 5">
+                <img src="https://picsum.photos/seed/l6/100/40" alt="Partner 6">
+                <img src="https://picsum.photos/seed/l7/100/40" alt="Partner 7">
+                <img src="https://picsum.photos/seed/l8/100/40" alt="Partner 8">
+                <img src="https://picsum.photos/seed/l9/100/40" alt="Partner 9">
+                <img src="https://picsum.photos/seed/l10/100/40" alt="Partner 10">
+                <img src="https://picsum.photos/seed/l1/100/40" alt="Partner 1">
+                <img src="https://picsum.photos/seed/l2/100/40" alt="Partner 2">
+                <img src="https://picsum.photos/seed/l3/100/40" alt="Partner 3">
+                <img src="https://picsum.photos/seed/l4/100/40" alt="Partner 4">
+                <img src="https://picsum.photos/seed/l5/100/40" alt="Partner 5">
+                <img src="https://picsum.photos/seed/l6/100/40" alt="Partner 6">
+                <img src="https://picsum.photos/seed/l7/100/40" alt="Partner 7">
+                <img src="https://picsum.photos/seed/l8/100/40" alt="Partner 8">
+                <img src="https://picsum.photos/seed/l9/100/40" alt="Partner 9">
+                <img src="https://picsum.photos/seed/l10/100/40" alt="Partner 10">
+            </div>
+        </div>
+    </section>
+
+    <!-- LEADERSHIP -->
+    <section id="leadership">
+        <div class="leadership-inner">
+            <div class="leadership-header reveal">
+                <h2>Board of <em>Directors</em></h2>
+            </div>
+            <div class="leadership-grid">
+                <div class="leader-card reveal">
+                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=600&q=95" alt="Chairman">
+                    <div class="leader-info">
+                        <span class="leader-name">H.E. Mr. Ravi K. Pillai</span>
+                        <span class="leader-role">Founder & Chairman</span>
+                    </div>
+                </div>
+                <div class="leader-card reveal" data-delay="100">
+                    <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=600&q=95" alt="MD">
+                    <div class="leader-info">
+                        <span class="leader-name">Mr. John K. Mathew</span>
+                        <span class="leader-role">Managing Director</span>
+                    </div>
+                </div>
+                <div class="leader-card reveal" data-delay="200">
+                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=600&q=95"
+                        alt="Executive Director">
+                    <div class="leader-info">
+                        <span class="leader-name">Dr. Ali Hassan Al Maktoum</span>
+                        <span class="leader-role">Executive Director</span>
+                    </div>
+                </div>
+                <div class="leader-card reveal" data-delay="300">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=95" alt="CFO">
+                    <div class="leader-info">
+                        <span class="leader-name">Mr. Thomas Varghese</span>
+                        <span class="leader-role">Group CFO</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUOTE -->
+    <section id="quote">
+        <div class="quote-inner">
+            <p class="quote-text" id="quoteText">
+                We don't just build structures. We build legacies that stand the test of time and inspire generations to
+                come.
+            </p>
+            <div class="quote-attr reveal">
+                <div class="quote-attr-line"></div>
+                <span>H.E. Ravi K. Pillai — Founder & Chairman</span>
+                <div class="quote-attr-line"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AWARDS -->
+    <section id="awards">
+        <div class="awards-inner">
+            <div class="awards-grid">
+                <div class="awards-section reveal-left">
+                    <h3>Awards & <span>Recognition</span></h3>
+                    <div class="award-item">
+                        <span class="award-year">2019</span>
+                        <div>
+                            <p class="award-name">Forbes Middle East Lifetime Achievement Award</p>
+                            <p class="award-source">Forbes Middle East</p>
+                        </div>
+                    </div>
+                    <div class="award-item">
+                        <span class="award-year">2018</span>
+                        <div>
+                            <p class="award-name">MEED Projects Award — Best Infrastructure Company</p>
+                            <p class="award-source">MEED Publications</p>
+                        </div>
+                    </div>
+                    <div class="award-item">
+                        <span class="award-year">2017</span>
+                        <div>
+                            <p class="award-name">RoSPA Gold Medal — Safety Excellence</p>
+                            <p class="award-source">Royal Society for Prevention of Accidents</p>
+                        </div>
+                    </div>
+                    <div class="award-item">
+                        <span class="award-year">2016</span>
+                        <div>
+                            <p class="award-name">Dubai Quality Award — Category Excellence</p>
+                            <p class="award-source">Dubai Quality Group</p>
+                        </div>
+                    </div>
+                    <div class="award-item">
+                        <span class="award-year">2015</span>
+                        <div>
+                            <p class="award-name">Arabian Business Achievement Award</p>
+                            <p class="award-source">Arabian Business Magazine</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="awards-section reveal-right">
+                    <h3>Certifications &<span> Accreditations</span></h3>
+                    <div class="cert-badges">
+                        <div class="cert-badge">
+                            <img src="https://picsum.photos/seed/cert1/60/60" alt="ISO 9001">
+                            <p>ISO 9001:2015</p>
+                        </div>
+                        <div class="cert-badge">
+                            <img src="https://picsum.photos/seed/cert2/60/60" alt="ISO 14001">
+                            <p>ISO 14001:2015</p>
+                        </div>
+                        <div class="cert-badge">
+                            <img src="https://picsum.photos/seed/cert3/60/60" alt="OHSAS">
+                            <p>ISO 45001:2018</p>
+                        </div>
+                        <div class="cert-badge">
+                            <img src="https://picsum.photos/seed/cert4/60/60" alt="JCI">
+                            <p>JCI Accreditation</p>
+                        </div>
+                        <div class="cert-badge">
+                            <img src="https://picsum.photos/seed/cert5/60/60" alt="LEED">
+                            <p>LEED Certified</p>
+                        </div>
+                        <div class="cert-badge">
+                            <img src="https://picsum.photos/seed/cert6/60/60" alt="NEBOSH">
+                            <p>NEBOSH Certified</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+        <div class="contact-inner">
+            <div class="contact-grid">
+                <div class="contact-left">
+                    <h2 class="reveal">Let's<br>Build<br><em>Together.</em></h2>
+                    <div class="contact-details reveal" data-delay="200">
+                        <div class="contact-detail">
+                            <div class="contact-detail-icon">📍</div>
+                            <div class="contact-detail-text">
+                                <strong>Head Office</strong>
+                                <span>ER Groups Tower, Floor 18-22<br>Sheikh Zayed Road, Dubai, UAE<br>P.O. Box
+                                    9876</span>
+                            </div>
+                        </div>
+                        <div class="contact-detail">
+                            <div class="contact-detail-icon">📞</div>
+                            <div class="contact-detail-text">
+                                <strong>Telephone</strong>
+                                <span>+971 4 438 9580<br>Fax: +971 4 438 9581</span>
+                            </div>
+                        </div>
+                        <div class="contact-detail">
+                            <div class="contact-detail-icon">✉</div>
+                            <div class="contact-detail-text">
+                                <strong>Email</strong>
+                                <span>info@ergroups.com<br>careers@ergroups.com</span>
+                            </div>
+                        </div>
+                        <div class="contact-detail">
+                            <div class="contact-detail-icon">🌐</div>
+                            <div class="contact-detail-text">
+                                <strong>Global Offices</strong>
+                                <span>Dubai · Abu Dhabi · Riyadh · Doha<br>Muscat · Kuwait · Bahrain · Kochi</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-right reveal-right">
+                    <h3>Send Us an Enquiry</h3>
+                    <div class="form-field">
+                        <label>Your Name</label>
+                        <input type="text" placeholder="H.E. Your Name">
+                    </div>
+                    <div class="form-field">
+                        <label>Email Address</label>
+                        <input type="email" placeholder="you@company.com">
+                    </div>
+                    <div class="form-field">
+                        <label>Subject</label>
+                        <input type="text" placeholder="Project Enquiry / Partnership / Careers">
+                    </div>
+                    <div class="form-field">
+                        <label>Message</label>
+                        <textarea placeholder="Tell us about your project or enquiry..."></textarea>
+                    </div>
+                    <button class="form-submit">Send Enquiry →</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-top">
+            <div>
+                <div class="footer-brand-name">ER<span>.</span>GROUPS</div>
+                <p class="footer-brand-desc">Building the future across 9 countries with 1,50,000+ professionals. A
+                    legacy of excellence since 1970.</p>
+                <div class="footer-socials">
+                    <a href="#" class="footer-social">f</a>
+                    <a href="#" class="footer-social">t</a>
+                    <a href="#" class="footer-social">in</a>
+                    <a href="#" class="footer-social">yt</a>
+                    <a href="#" class="footer-social">ig</a>
+                </div>
+            </div>
+            <div>
+                <p class="footer-col-title">Business Divisions</p>
+                <ul class="footer-links">
+                    <li><a href="#">Construction & Infrastructure</a></li>
+                    <li><a href="#">Healthcare & Wellness</a></li>
+                    <li><a href="#">Education & Training</a></li>
+                    <li><a href="#">Real Estate & Property</a></li>
+                    <li><a href="#">Oil & Gas Services</a></li>
+                    <li><a href="#">CSR & Community</a></li>
+                </ul>
+            </div>
+            <div>
+                <p class="footer-col-title">Global Offices</p>
+                <ul class="footer-links">
+                    <li><a href="#">Dubai, UAE (HQ)</a></li>
+                    <li><a href="#">Abu Dhabi, UAE</a></li>
+                    <li><a href="#">Riyadh, Saudi Arabia</a></li>
+                    <li><a href="#">Doha, Qatar</a></li>
+                    <li><a href="#">Muscat, Oman</a></li>
+                    <li><a href="#">Kochi, India</a></li>
+                </ul>
+            </div>
+            <div>
+                <p class="footer-col-title">Company</p>
+                <ul class="footer-links">
+                    <li><a href="#">Chairman's Message</a></li>
+                    <li><a href="#">Our History</a></li>
+                    <li><a href="#">Vision & Mission</a></li>
+                    <li><a href="#">Awards & Recognition</a></li>
+                    <li><a href="#">Careers — 142 Open</a></li>
+                    <li><a href="#">Investor Relations</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p class="footer-copy">© 2025 ER Groups. All Rights Reserved. — Redesigned by Ekodrix</p>
+            <div class="footer-extra">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Use</a>
+                <a href="#">Accessibility</a>
+                <a href="#">Sitemap</a>
+            </div>
+        </div>
+        <p class="footer-visitor">Visitors: 1,45,892 &nbsp;|&nbsp; Online: 23 &nbsp;|&nbsp; Site last updated: 14 March
+            2019</p>
+    </footer>
+
+    <script>
+        // ===== PRELOADER =====
+        let count = 0;
+        const fill = document.getElementById('preloaderFill');
+        const counter = document.getElementById('preloaderCounter');
+        const preloader = document.getElementById('preloader');
+
+        const interval = setInterval(() => {
+            count += Math.floor(Math.random() * 4) + 1;
+            if (count >= 100) count = 100;
+            fill.style.width = count + '%';
+            counter.textContent = count;
+            if (count === 100) {
+                clearInterval(interval);
+                setTimeout(() => {
+                    preloader.style.transition = 'transform 0.8s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.4s';
+                    preloader.style.transform = 'translateY(-100%)';
+                    preloader.style.opacity = '0';
+                    setTimeout(() => {
+                        preloader.style.display = 'none';
+                        startHeroAnimations();
+                    }, 800);
+                }, 300);
+            }
+        }, 30);
+
+        // ===== HERO ANIMATIONS =====
+        function startHeroAnimations() {
+            const eyebrow = document.getElementById('heroEyebrow');
+            const lines = document.querySelectorAll('.hero-title .line span');
+            const sub = document.getElementById('heroSub');
+            const actions = document.getElementById('heroActions');
+            const scrollInd = document.getElementById('heroScroll');
+
+            setTimeout(() => {
+                eyebrow.style.transition = 'all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+                eyebrow.style.opacity = '1';
+                eyebrow.style.transform = 'translateY(0)';
+            }, 100);
+
+            lines.forEach((line, i) => {
+                setTimeout(() => {
+                    line.style.transition = 'transform 1s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+                    line.style.transform = 'translateY(0)';
+                }, 300 + i * 150);
+            });
+
+            setTimeout(() => {
+                sub.style.transition = 'all 1s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+                sub.style.opacity = '1';
+            }, 900);
+
+            setTimeout(() => {
+                actions.style.transition = 'all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+                actions.style.opacity = '1';
+            }, 1100);
+
+            setTimeout(() => {
+                scrollInd.style.transition = 'all 0.8s ease';
+                scrollInd.style.opacity = '1';
+            }, 1400);
+        }
+
+        // ===== CUSTOM CURSOR =====
+        const dot = document.getElementById('cursorDot');
+        const ring = document.getElementById('cursorRing');
+        let mouseX = 0, mouseY = 0;
+        let ringX = 0, ringY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            dot.style.left = mouseX + 'px';
+            dot.style.top = mouseY + 'px';
+        });
+
+        function animateRing() {
+            ringX += (mouseX - ringX) * 0.12;
+            ringY += (mouseY - ringY) * 0.12;
+            ring.style.left = ringX + 'px';
+            ring.style.top = ringY + 'px';
+            requestAnimationFrame(animateRing);
+        }
+        animateRing();
+
+        document.querySelectorAll('a, button, .division-card, .leader-card, .news-item, .stat-item').forEach(el => {
+            el.addEventListener('mouseenter', () => ring.classList.add('hovered'));
+            el.addEventListener('mouseleave', () => ring.classList.remove('hovered'));
+        });
+
+        // ===== NAVBAR SCROLL =====
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 80) navbar.classList.add('scrolled');
+            else navbar.classList.remove('scrolled');
+        });
+
+        // ===== SCROLL PROGRESS =====
+        const progressBar = document.getElementById('scrollProgress');
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = (scrollTop / docHeight) * 100;
+            progressBar.style.width = progress + '%';
+        });
+
+        // ===== PARALLAX HERO =====
+        const heroBg = document.getElementById('heroBg');
+        window.addEventListener('scroll', () => {
+            const scrolled = window.scrollY;
+            heroBg.style.transform = `scale(1.1) translateY(${scrolled * 0.4}px)`;
+        });
+
+        // ===== SCROLL REVEAL =====
+        const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        revealEls.forEach(el => observer.observe(el));
+
+        // ===== COUNTERS =====
+        const counters = document.querySelectorAll('.counter');
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !entry.target.classList.contains('counted')) {
+                    entry.target.classList.add('counted');
+                    const target = parseInt(entry.target.dataset.target);
+                    const duration = 2000;
+                    const step = target / (duration / 16);
+                    let current = 0;
+                    const timer = setInterval(() => {
+                        current += step;
+                        if (current >= target) {
+                            current = target;
+                            clearInterval(timer);
+                        }
+                        entry.target.textContent = Math.floor(current).toLocaleString();
+                    }, 16);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        counters.forEach(c => counterObserver.observe(c));
+
+        // ===== QUOTE WORD ANIMATION =====
+        const quoteEl = document.getElementById('quoteText');
+        if (quoteEl) {
+            const originalText = quoteEl.textContent.trim();
+            const words = originalText.split(' ');
+            quoteEl.innerHTML = words.map(w => `<span class="word">${w}</span>`).join(' ');
+
+            const wordEls = quoteEl.querySelectorAll('.word');
+            const quoteObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        wordEls.forEach((word, i) => {
+                            setTimeout(() => word.classList.add('lit'), i * 80);
+                        });
+                    }
+                });
+            }, { threshold: 0.3 });
+            quoteObserver.observe(quoteEl);
+        }
+
+        // ===== SMOOTH SCROLL FOR ANCHORS =====
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', (e) => {
+                const target = document.querySelector(a.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
