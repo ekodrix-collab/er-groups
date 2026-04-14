@@ -139,6 +139,7 @@ export default function LegacyVision() {
                 src="/architect-cutout.png"
                 alt="Senior Architect"
                 fill
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 800px"
                 className="object-contain object-bottom drop-shadow-[0_20px_100px_rgba(0,0,0,0.8)]"
                 priority
               />
@@ -156,6 +157,7 @@ export default function LegacyVision() {
                 src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=2070"
                 alt="Construction"
                 fill
+                sizes="240px"
                 className="object-cover"
               />
               <div className="absolute inset-0 bg-brand-gold/10 mix-blend-overlay" />

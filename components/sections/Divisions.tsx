@@ -142,8 +142,8 @@ function DivisionCard({ division, index }: { division: any; index: number }) {
                 src={getDivisionImage(parseInt(division.id))}
                 alt={division.title}
                 fill
-                className="object-cover brightness-90 contrast-110 transition-all duration-1000 group-hover:brightness-100 group-hover:scale-110"
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                className="object-cover brightness-90 contrast-110 transition-all duration-1000 group-hover:brightness-100 group-hover:scale-110"
               />
               
               {/* Gold Tint Overlay */}
